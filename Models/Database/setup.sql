@@ -1,0 +1,22 @@
+CREATE DATABASE ShopDb;
+GO
+USE ShopDb;
+GO
+
+CREATE TABLE Products (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Stock INT NOT NULL
+);
+
+CREATE TABLE Orders (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    ProductId INT NOT NULL FOREIGN KEY REFERENCES Products(Id),
+    Quantity INT NOT NULL,
+    OrderDate DATETIME NOT NULL DEFAULT GETDATE()
+);
+
+INSERT INTO Products (Name, Price, Stock) VALUES
+('Keyboard', 1500.00, 50),
+('Mouse', 600.00, 100);
